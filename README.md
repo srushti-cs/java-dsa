@@ -1,546 +1,844 @@
-//SUBNET
+
+//DISK USAGE//
+pwd
+mkdir Os_pract1
+cd Os_pract1
+pwd
+nano Os_pract1.sh
+
+#!/bin/bash
+
+echo "================================================================="
+echo "                  FILE SYSTEM DISK SPACE USAGE                   "
+echo "================================================================="
+
+printf "%-25s %-10s %-10s %-10s %-10s\n" \
+    "File System" "Total" "Used" "Available" "Usage%"
+
+echo "-----------------------------------------------------------------"
+
+df -h | tail -n +2 | while read filesystem total used available usage mount
+do
+    printf "%-25s %-10s %-10s %-10s %-10s\n" \
+        "$filesystem" "$total" "$used" "$available" "$usage"
+done
+
+echo "================================================================="
+
+cntl+o
+enter
+ctrl+x
+
+chmod +x Os_pract1.sh
+./Os_pract1.sh
+
+//FILE_AND DIREEECTORY_OPERATIONS
+
+mkdir Os_pract2
+cd Os_pract2
+nano pract2.sh
+#!/bin/bash
+
+while true
+do
+    echo "========== FILE AND DIRECTORY MENU =========="
+    echo "1. Create file"
+    echo "2. Display file"
+    echo "3. Copy file"
+    echo "4. Rename file"
+    echo "5. Delete file"
+    echo "6. Create directory"
+    echo "7. List directory"
+    echo "8. Delete directory"
+    echo "9. Exit"
+
+    echo "Enter your choice:"
+    read choice
+
+    case $choice in
+        1)
+            echo "Enter file name:"
+            read fileName
+            touch "$fileName"
+            echo "File created."
+            ;;
+
+        2)
+            echo "Enter file name:"
+            read fileName
+
+            if [ -f "$fileName" ]; then
+                cat "$fileName"
+            else
+                echo "File not found."
+            fi
+            ;;
+
+        3)
+            echo "Enter source file:"
+            read sourceFile
+            echo "Enter destination:"
+            read destination
+            cp "$sourceFile" "$destination"
+            echo "Copy command completed."
+            ;;
+
+        4)
+            echo "Enter old file name:"
+            read oldName
+            echo "Enter new file name:"
+            read newName
+            mv "$oldName" "$newName"
+            echo "Rename command completed."
+            ;;
+
+        5)
+            echo "Enter file name:"
+            read fileName
+            rm -i "$fileName"
+            ;;
+
+        6)
+            echo "Enter directory name:"
+            read directoryName
+            mkdir -p "$directoryName"
+            echo "Directory created."
+            ;;
+
+        7)
+            echo "Enter directory path (use . for current directory):"
+            read directoryName
+            ls -la "$directoryName"
+            ;;
+
+        8)
+            echo "Enter empty directory name:"
+            read directoryName
+            rmdir "$directoryName"
+            ;;
+
+        9)
+            echo "Exiting..."
+            exit 0
+            ;;
+
+        *)
+            echo "Invalid choice."
+            ;;
+    esac
+done
+
+chmod +x pract2.sh
+./pract2.sh
+
+
+//Set permission 
+
+mkdir Os_pract3
+cd Os_pract3
+pwd 
+echo "hello Linux" > Srushti.txt
+nano pract3.sh
+#!/bin/bash
+
+echo "Enter file or directory path:"
+read filePath
+
+if [ ! -e "$filePath" ]; then
+    echo "Path does not exist."
+    exit 1
+fi
+
+echo "Current permissions:"
+ls -ld "$filePath"
+
+echo "Enter permission (for example 755, 644):"
+read permission
+
+chmod "$permission" "$filePath"
+
+echo "Updated permissions:"
+ls -ld "$filePath"
+
+echo "Permission update completed."
+
+chmod +x pract3.sh
+./pract3.sh
+
+
+//CPU SCHEDULING
+
 #include <iostream>
-#include <cmath>
+#include <iomanip>
+
+#define MAX 10
+
 using namespace std;
 
-int main() {
+struct Process {
+    int pid, at, bt, pr, wt, tat, ct, rem;
+};
 
-    int ip[4], prefix;
 
-    cout << "Enter IP Address: ";
-    cin >> ip[0] >> ip[1] >> ip[2] >> ip[3];
-
-    cout << "Enter CIDR prefix: ";
-    cin >> prefix;
-
-    int mask[4], network[4], broadcast[4];
-
-    int bits = prefix;
-
-    // Calculate Subnet Mask
-    for (int i = 0; i < 4; i++) {
-
-        if (bits >= 8) {
-            mask[i] = 255;
-            bits -= 8;
-        }
-        else if (bits > 0) {
-            mask[i] = 256 - pow(2, 8 - bits);
-            bits = 0;
-        }
-        else {
-            mask[i] = 0;
-        }
-
-        // Calculate Network ID
-        network[i] = ip[i] & mask[i];
-
-        // Calculate Broadcast ID
-        broadcast[i] = network[i] | (255 - mask[i]);
-    }
-
-    // Display Subnet Mask
-    cout << "\nSubnet Mask: ";
-    for (int i = 0; i < 4; i++) {
-        cout << mask[i];
-        if (i < 3) cout << ".";
-    }
-
-    // Display Network ID
-    cout << "\nNetwork ID: ";
-    for (int i = 0; i < 4; i++) {
-        cout << network[i];
-        if (i < 3) cout << ".";
-    }
-
-    // Display Broadcast ID
-    cout << "\nBroadcast ID: ";
-    for (int i = 0; i < 4; i++) {
-        cout << broadcast[i];
-        if (i < 3) cout << ".";
-    }
-
-    // Display First Usable IP
-    cout << "\nFirst Usable IP: ";
-    for (int i = 0; i < 4; i++) {
-        cout << network[i] + (i == 3 ? 1 : 0);
-        if (i < 3) cout << ".";
-    }
-
-    // Display Last Usable IP
-    cout << "\nLast Usable IP: ";
-    for (int i = 0; i < 4; i++) {
-        cout << broadcast[i] - (i == 3 ? 1 : 0);
-        if (i < 3) cout << ".";
-    }
-
-    // Calculate Total IP Addresses
-    int total = pow(2, 32 - prefix);
-
-    cout << "\nTotal IP Addresses: " << total;
-
-    // Calculate Usable Hosts
-    cout << "\nUsable Hosts: "
-         << (prefix >= 31 ? 0 : total - 2);
-
-    return 0;
-}
-
-//STOP AND WAIT
-
-#include <iostream>
-using namespace std;
-
-int main() {
-    int n;
-
-    cout << "Enter number of frames: ";
+void inputProcesses(Process p[], int& n) {
+    cout << "Enter number of processes (1-" << MAX << "): ";
     cin >> n;
 
-    for (int i = 1; i <= n; i++) {
-        cout << "\nSender: Sending frame " << i << endl;
-        cout << "Receiver: Frame " << i << " received" << endl;
-        cout << "Receiver: Sending ACK " << i << endl;
-        cout << "Sender: ACK " << i << " received" << endl;
+
+    while (n <= 0 || n > MAX) {
+        cout << "Invalid! Enter between 1 and " << MAX << ": ";
+        cin >> n;
     }
-
-    cout << "\nAll frames transmitted successfully." << endl;
-
-    return 0;
-}
-
-// Go back
-
-
-#include <iostream>
-#include <algorithm>
-using namespace std;
-
-int main() {
-    int n, window, lost;
-
-    cout << "Enter number of frames: ";
-    cin >> n;
-
-    cout << "Enter sender window size: ";
-    cin >> window;
-
-    cout << "Enter frame number to simulate loss (0 for none): ";
-    cin >> lost;
-
-    if (n <= 0 || window <= 0 || lost < 0 || lost > n) {
-        cout << "Invalid input." << endl;
-        return 0;
-    }
-
-    int base = 1;
-
-    while (base <= n) {
-        int end = min(base + window - 1, n);
-
-        cout << "\nSending window: " << base
-             << " to " << end << endl;
-
-        if (lost >= base && lost <= end) {
-
-            for (int i = base; i < lost; i++) {
-                cout << "Frame " << i
-                     << " received; ACK " << i << endl;
-            }
-
-            cout << "Frame " << lost << " is lost." << endl;
-
-            for (int i = lost + 1; i <= end; i++) {
-                cout << "Receiver discards frame "
-                     << i << endl;
-            }
-
-            cout << "Retransmitting from frame "
-                 << lost << endl;
-
-            for (int i = lost; i <= end; i++) {
-                cout << "Retransmitting frame " << i
-                     << "; ACK " << i << " received" << endl;
-            }
-
-            lost = 0;
-        }
-        else {
-            for (int i = base; i <= end; i++) {
-                cout << "Frame " << i
-                     << " received; ACK " << i << endl;
-            }
-        }
-
-        base = end + 1;
-    }
-
-    cout << "\nAll frames transmitted successfully." << endl;
-
-    return 0;
-}
-
-//selective
-
-#include <iostream>
-#include <algorithm>
-using namespace std;
-
-int main() {
-    int n, window, lost;
-
-    cout << "Enter number of frames: ";
-    cin >> n;
-
-    cout << "Enter sender window size: ";
-    cin >> window;
-
-    cout << "Enter frame number to simulate loss (0 for none): ";
-    cin >> lost;
-
-    if (n <= 0 || window <= 0 || lost < 0 || lost > n) {
-        cout << "Invalid input." << endl;
-        return 0;
-    }
-
-    int base = 1;
-    bool lossHandled = false;
-
-    while (base <= n) {
-        int end = min(base + window - 1, n);
-
-        cout << "\nSending window: " << base
-             << " to " << end << endl;
-
-        for (int i = base; i <= end; i++) {
-
-            if (i == lost && !lossHandled) {
-                cout << "Frame " << i
-                     << " is lost; no ACK received." << endl;
-            }
-            else {
-                cout << "Frame " << i
-                     << " received; ACK " << i << endl;
-            }
-        }
-
-        if (lost >= base && lost <= end && !lossHandled) {
-
-            cout << "Retransmitting only frame "
-                 << lost << endl;
-
-            cout << "Frame " << lost
-                 << " received; ACK " << lost << endl;
-
-            lossHandled = true;
-        }
-
-        base = end + 1;
-    }
-
-    cout << "\nAll frames transmitted successfully." << endl;
-
-    return 0;
-}
-
-//distance
-
-
-#include <iostream>
-using namespace std;
-
-const int MAX = 10;
-const int INF = 999;
-
-int main() {
-    int n;
-    int cost[MAX][MAX];
-    int dist[MAX][MAX];
-    int nextHop[MAX][MAX];
-
-    cout << "Enter number of routers: ";
-    cin >> n;
-
-    cout << "Enter cost matrix (999 for no link):\n";
 
     for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            cin >> cost[i][j];
+        p[i].pid = i + 1;
+        cout << "\n--- Process P" << i + 1 << " ---\n";
+        cout << "Arrival Time: ";
+        cin >> p[i].at;
+        cout << "Burst Time: ";
+        cin >> p[i].bt;
+        cout << "Priority (lower = higher): ";
+        cin >> p[i].pr;
+    }
+}
 
-            dist[i][j] = cost[i][j];
 
-            nextHop[i][j] =
-                (i != j && cost[i][j] < INF) ? j : -1;
+void show(Process p[], int n) {
+    double w = 0, t = 0;
+
+    // Sort by PID for a clean output table
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (p[i].pid > p[j].pid) {
+                Process temp = p[i];
+                p[i] = p[j];
+                p[j] = temp;
+            }
         }
     }
 
-    // Distance Vector Updates
-    bool updated;
-    int rounds = 0;
+    cout << "\nPID\tAT\tBT\tPR\tCT\tTAT\tWT\n";
+    for (int i = 0; i < n; i++) {
+        cout << "P" << p[i].pid << "\t"
+             << p[i].at << "\t"
+             << p[i].bt << "\t"
+             << p[i].pr << "\t"
+             << p[i].ct << "\t"
+             << p[i].tat << "\t"
+             << p[i].wt << "\n";
+        w += p[i].wt;
+        t += p[i].tat;
+    }
 
-    do {
-        updated = false;
-        rounds++;
+    cout << fixed << setprecision(2);
+    cout << "\nAverage WT  = " << (w / n);
+    cout << "\nAverage TAT = " << (t / n) << "\n";
+}
 
+/* 1. FCFS with Arrival Time */
+void fcfs(Process p[], int n) {
+    // Sort by Arrival Time (tie-break by PID)
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (p[i].at > p[j].at || (p[i].at == p[j].at && p[i].pid > p[j].pid)) {
+                Process temp = p[i];
+                p[i] = p[j];
+                p[j] = temp;
+            }
+        }
+    }
+
+    int time = 0;
+    for (int i = 0; i < n; i++) {
+        if (time < p[i].at) time = p[i].at; // CPU waits if idle
+        time += p[i].bt;
+        p[i].ct = time;
+        p[i].tat = p[i].ct - p[i].at;
+        p[i].wt = p[i].tat - p[i].bt;
+    }
+    cout << "\n--- FCFS ---";
+    show(p, n);
+}
+
+/* 2. SJF Non-Preemptive with Arrival Time */
+void sjf(Process p[], int n) {
+    int time = 0, done = 0;
+    bool completed[MAX] = {false};
+
+    while (done < n) {
+        int idx = -1;
         for (int i = 0; i < n; i++) {
-            for (int k = 0; k < n; k++) {
-
-                if (i == k || cost[i][k] >= INF)
-                    continue;
-
-                for (int j = 0; j < n; j++) {
-
-                    if (dist[k][j] >= INF)
-                        continue;
-
-                    int newCost = cost[i][k] + dist[k][j];
-
-                    if (newCost < dist[i][j]) {
-                        dist[i][j] = newCost;
-                        nextHop[i][j] = k;
-                        updated = true;
-                    }
+            if (!completed[i] && p[i].at <= time) {
+                if (idx == -1 || p[i].bt < p[idx].bt ||
+                   (p[i].bt == p[idx].bt && p[i].at < p[idx].at)) {
+                    idx = i;
                 }
             }
         }
 
-    } while (updated && rounds < n);
+        if (idx == -1) {
+            time++; // CPU idle until next process arrives
+        } else {
+            time += p[idx].bt;
+            p[idx].ct = time;
+            p[idx].tat = p[idx].ct - p[idx].at;
+            p[idx].wt = p[idx].tat - p[idx].bt;
+            completed[idx] = true;
+            done++;
+        }
+    }
+    cout << "\n--- SJF Non-Preemptive ---";
+    show(p, n);
+}
 
-    cout << "\nDistance Vector Routing Tables\n";
+/* 3. SJF Preemptive (SRTF) with Arrival Time */
+void srtf(Process p[], int n) {
+    int time = 0, done = 0;
+    for (int i = 0; i < n; i++) p[i].rem = p[i].bt;
 
-    for (int i = 0; i < n; i++) {
-
-        cout << "\nRouter " << char('A' + i) << "\n";
-
-        cout << "Destination\tCost\tNext Hop\n";
-
-        for (int j = 0; j < n; j++) {
-
-            cout << char('A' + j) << "\t\t";
-
-            if (dist[i][j] >= INF) {
-                cout << "INF\t-\n";
+    while (done < n) {
+        int idx = -1;
+        for (int i = 0; i < n; i++) {
+            if (p[i].rem > 0 && p[i].at <= time) {
+                if (idx == -1 || p[i].rem < p[idx].rem ||
+                   (p[i].rem == p[idx].rem && p[i].at < p[idx].at)) {
+                    idx = i;
+                }
             }
-            else {
-                cout << dist[i][j] << "\t";
+        }
 
-                if (i == j)
-                    cout << "-\n";
-                else
-                    cout << char('A' + nextHop[i][j]) << "\n";
+        if (idx == -1) {
+            time++; // CPU idle
+        } else {
+            p[idx].rem--;
+            time++;
+            if (p[idx].rem == 0) {
+                p[idx].ct = time;
+                p[idx].tat = p[idx].ct - p[idx].at;
+                p[idx].wt = p[idx].tat - p[idx].bt;
+                done++;
+            }
+        }
+    }
+    cout << "\n--- SJF Preemptive (SRTF) ---";
+    show(p, n);
+}
+
+/* 4. Round Robin with Arrival Time */
+void rr(Process p[], int n) {
+    int q, time = 0, done = 0;
+    cout << "Enter Time Quantum: ";
+    cin >> q;
+
+    // Sort by Arrival Time first
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (p[i].at > p[j].at || (p[i].at == p[j].at && p[i].pid > p[j].pid)) {
+                Process temp = p[i];
+                p[i] = p[j];
+                p[j] = temp;
             }
         }
     }
 
+    int queue[MAX * 10], front = 0, rear = 0;
+    bool inQueue[MAX] = {false};
+
+    for (int i = 0; i < n; i++) p[i].rem = p[i].bt;
+
+    time = p[0].at;
+    for (int i = 0; i < n; i++) {
+        if (p[i].at <= time) {
+            queue[rear++] = i;
+            inQueue[i] = true;
+        }
+    }
+
+    while (done < n) {
+        if (front == rear) { // Queue empty, jump to next arrival
+            for (int i = 0; i < n; i++) {
+                if (p[i].rem > 0) {
+                    time = p[i].at;
+                    queue[rear++] = i;
+                    inQueue[i] = true;
+                    break;
+                }
+            }
+        }
+
+        int idx = queue[front++];
+        int exec = (p[idx].rem < q) ? p[idx].rem : q;
+        p[idx].rem -= exec;
+        time += exec;
+
+        // Add newly arrived processes before re-queuing current process
+        for (int i = 0; i < n; i++) {
+            if (!inQueue[i] && p[i].rem > 0 && p[i].at <= time) {
+                queue[rear++] = i;
+                inQueue[i] = true;
+            }
+        }
+
+        if (p[idx].rem > 0) {
+            queue[rear++] = idx;
+        } else {
+            p[idx].ct = time;
+            p[idx].tat = p[idx].ct - p[idx].at;
+            p[idx].wt = p[idx].tat - p[idx].bt;
+            done++;
+        }
+    }
+    cout << "\n--- Round Robin ---";
+    show(p, n);
+}
+
+/* 5. Priority Non-Preemptive with Arrival Time */
+void priorityScheduling(Process p[], int n) {
+    int time = 0, done = 0;
+    bool completed[MAX] = {false};
+
+    while (done < n) {
+        int idx = -1;
+        for (int i = 0; i < n; i++) {
+            if (!completed[i] && p[i].at <= time) {
+                if (idx == -1 || p[i].pr < p[idx].pr ||
+                   (p[i].pr == p[idx].pr && p[i].at < p[idx].at)) {
+                    idx = i;
+                }
+            }
+        }
+
+        if (idx == -1) {
+            time++; // CPU idle
+        } else {
+            time += p[idx].bt;
+            p[idx].ct = time;
+            p[idx].tat = p[idx].ct - p[idx].at;
+            p[idx].wt = p[idx].tat - p[idx].bt;
+            completed[idx] = true;
+            done++;
+        }
+    }
+    cout << "\n--- Priority Non-Preemptive ---";
+    show(p, n);
+}
+
+int main() {
+    Process p[MAX], original[MAX];
+    int n = 0, ch;
+
+    inputProcesses(p, n);
+
+    do {
+        cout << "\n\n===== PROCESS SCHEDULER MENU ====="
+             << "\n1. FCFS"
+             << "\n2. SJF Non-Preemptive"
+             << "\n3. SJF Preemptive (SRTF)"
+             << "\n4. Round Robin"
+             << "\n5. Priority Non-Preemptive"
+             << "\n6. Re-enter Process Data"
+             << "\n7. Exit"
+             << "\nEnter your choice: ";
+        cin >> ch;
+
+        for (int i = 0; i < n; i++) original[i] = p[i];
+
+        switch (ch) {
+            case 1: fcfs(p, n); break;
+            case 2: sjf(p, n); break;
+            case 3: srtf(p, n); break;
+            case 4: rr(p, n); break;
+            case 5: priorityScheduling(p, n); break;
+            case 6: inputProcesses(p, n); continue;
+            case 7: cout << "Exiting program...\n"; break;
+            default: cout << "Invalid choice! Try again.\n";
+        }
+
+        for (int i = 0; i < n; i++) p[i] = original[i];
+
+    } while (ch != 7);
+
     return 0;
 }
 
-//link state
-
+//PAGE REPLACEMENT
 
 #include <iostream>
 using namespace std;
 
-const int MAX = 10;
-const int INF = 999;
+void printFrames(int frames[], int frameCount, int page) {
+    cout << "Page " << page << ": ";
+    for (int i = 0; i < frameCount; i++) {
+        if (frames[i] == -1) {
+            cout << "- ";
+        } else {
+            cout << frames[i] << " ";
+        }
+    }
+    cout << endl;
+}
 
-void dijkstra(int n, int graph[MAX][MAX], int src) {
-    int dist[MAX], parent[MAX];
-    bool visited[MAX] = {false};
+void FIFO(int pages[], int n, int frameCount) {
+    int frames[10];
+    for (int i = 0; i < frameCount; i++) frames[i] = -1;
+
+    int front = 0, pageFaults = 0;
 
     for (int i = 0; i < n; i++) {
-        dist[i] = INF;
-        parent[i] = -1;
-    }
-
-    dist[src] = 0;
-
-    for (int count = 0; count < n - 1; count++) {
-        int u = -1;
-        int best = INF;
-
-        for (int i = 0; i < n; i++) {
-            if (!visited[i] && dist[i] < best) {
-                best = dist[i];
-                u = i;
+        bool found = false;
+        for (int j = 0; j < frameCount; j++) {
+            if (frames[j] == pages[i]) {
+                found = true;
+                break;
             }
         }
 
-        if (u == -1)
-            break;
-
-        visited[u] = true;
-
-        for (int v = 0; v < n; v++) {
-            if (!visited[v] &&
-                graph[u][v] < INF &&
-                dist[u] + graph[u][v] < dist[v]) {
-
-                dist[v] = dist[u] + graph[u][v];
-                parent[v] = u;
-            }
+        if (!found) {
+            frames[front] = pages[i];
+            front = (front + 1) % frameCount;
+            pageFaults++;
         }
+        printFrames(frames, frameCount, pages[i]);
+    }
+    cout << "Total Page Faults (FIFO): " << pageFaults << endl;
+}
+
+void LRU(int pages[], int n, int frameCount) {
+    int frames[10], counter[10];
+    for (int i = 0; i < frameCount; i++) {
+        frames[i] = -1;
+        counter[i] = 0;
     }
 
-    cout << "\nRouting table for Router "
-         << char('A' + src) << "\n";
+    int time = 0, pageFaults = 0;
 
-    cout << "Destination\tCost\tNext Hop\n";
-
-    for (int dest = 0; dest < n; dest++) {
-        cout << char('A' + dest) << "\t\t";
-
-        if (dist[dest] == INF) {
-            cout << "INF\t-\n";
-        }
-        else if (dest == src) {
-            cout << "0\t-\n";
-        }
-        else {
-            int hop = dest;
-
-            while (parent[hop] != -1 &&
-                   parent[hop] != src) {
-                hop = parent[hop];
+    for (int i = 0; i < n; i++) {
+        bool found = false;
+        for (int j = 0; j < frameCount; j++) {
+            if (frames[j] == pages[i]) {
+                found = true;
+                counter[j] = ++time;
+                break;
             }
-
-            cout << dist[dest] << "\t"
-                 << char('A' + hop) << "\n";
         }
+
+        if (!found) {
+            int minIndex = 0;
+            for (int j = 1; j < frameCount; j++) {
+                if (counter[j] < counter[minIndex]) {
+                    minIndex = j;
+                }
+            }
+            frames[minIndex] = pages[i];
+            counter[minIndex] = ++time;
+            pageFaults++;
+        }
+        printFrames(frames, frameCount, pages[i]);
     }
+    cout << "Total Page Faults (LRU): " << pageFaults << endl;
+}
+
+int findOptimal(int pages[], int frames[], int n, int index, int frameCount) {
+    int farthest = index, pos = -1;
+
+    for (int i = 0; i < frameCount; i++) {
+        int j;
+        for (j = index + 1; j < n; j++) {
+            if (frames[i] == pages[j]) {
+                if (j > farthest) {
+                    farthest = j;
+                    pos = i;
+                }
+                break;
+            }
+        }
+        if (j == n) return i;
+    }
+    return (pos == -1) ? 0 : pos;
+}
+
+void Optimal(int pages[], int n, int frameCount) {
+    int frames[10];
+    for (int i = 0; i < frameCount; i++) frames[i] = -1;
+
+    int pageFaults = 0;
+
+    for (int i = 0; i < n; i++) {
+        bool found = false;
+        for (int j = 0; j < frameCount; j++) {
+            if (frames[j] == pages[i]) {
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            int pos = findOptimal(pages, frames, n, i, frameCount);
+            frames[pos] = pages[i];
+            pageFaults++;
+        }
+        printFrames(frames, frameCount, pages[i]);
+    }
+    cout << "Total Page Faults (Optimal): " << pageFaults << endl;
 }
 
 int main() {
-    int n;
-    int graph[MAX][MAX];
+    int n, frameCount, choice;
+    int pages[50];
 
-    cout << "Enter number of routers: ";
+    cout << "Enter number of pages: ";
     cin >> n;
 
-    cout << "Enter cost matrix (999 for no link):\n";
-
+    cout << "Enter page reference string: ";
     for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            cin >> graph[i][j];
+        cin >> pages[i];
+    }
+
+    cout << "Enter number of frames: ";
+    cin >> frameCount;
+
+    cout << "\n1. FIFO\n2. LRU\n3. Optimal\nEnter choice: ";
+    cin >> choice;
+    cout << endl;
+
+    if (choice == 1) {
+        FIFO(pages, n, frameCount);
+    } else if (choice == 2) {
+        LRU(pages, n, frameCount);
+    } else if (choice == 3) {
+        Optimal(pages, n, frameCount);
+    } else {
+        cout << "Invalid choice\n";
+    }
+
+    return 0;
+}
+
+//BANKERS
+
+#include <iostream>
+using namespace std;
+
+bool isSafe(int alloc[10][10], int maxm[10][10], int avail[10], int n, int m) {
+    int work[10];
+    int finish[10] = {0};
+    int safeSeq[10];
+    int k = 0;
+
+    for (int i = 0; i < m; i++) {
+        work[i] = avail[i];
+    }
+
+    while (true) {
+        bool found = false;
+        for (int i = 0; i < n; i++) {
+            if (!finish[i]) {
+                bool canRun = true;
+                for (int j = 0; j < m; j++) {
+                    if (maxm[i][j] - alloc[i][j] > work[j]) {
+                        canRun = false;
+                        break;
+                    }
+                }
+                if (canRun) {
+                    for (int j = 0; j < m; j++) {
+                        work[j] += alloc[i][j];
+                    }
+                    finish[i] = 1;
+                    safeSeq[k++] = i;
+                    found = true;
+                }
+            }
+        }
+        if (!found) {
+            break;
         }
     }
 
-    for (int source = 0; source < n; source++) {
-        dijkstra(n, graph, source);
+    for (int i = 0; i < n; i++) {
+        if (!finish[i]) {
+            return false;
+        }
+    }
+
+    cout << "Safe Sequence: ";
+    for (int i = 0; i < n; i++) {
+        cout << "P" << safeSeq[i] << (i == n - 1 ? "\n" : " -> ");
+    }
+    return true;
+}
+
+int main() {
+    int n, m;
+    cout << "Enter number of processes: ";
+    cin >> n;
+    cout << "Enter number of resource types: ";
+    cin >> m;
+
+    int alloc[10][10], maxm[10][10], avail[10];
+
+    cout << "Enter Allocation matrix:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            cin >> alloc[i][j];
+        }
+    }
+
+    cout << "Enter Max matrix:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            cin >> maxm[i][j];
+        }
+    }
+
+    cout << "Enter Available resources:\n";
+    for (int j = 0; j < m; j++) {
+        cin >> avail[j];
+    }
+
+    if (isSafe(alloc, maxm, avail, n, m)) {
+        cout << "System is initially in a SAFE state.\n";
+    } else {
+        cout << "System is NOT in a SAFE state initially.\n";
+        return 0;
+    }
+
+    int choice;
+    cout << "\n1. Increase Available (add new resources)\n";
+    cout << "2. Decrease Available (remove resources)\n";
+    cout << "Enter choice: ";
+    cin >> choice;
+
+    int change[10];
+    cout << "Enter change for each resource type:\n";
+    for (int j = 0; j < m; j++) {
+        cin >> change[j];
+    }
+
+    if (choice == 1) {
+        for (int j = 0; j < m; j++) {
+            avail[j] += change[j];
+        }
+        cout << "\nAvailable increased. Rechecking safety...\n";
+    } else if (choice == 2) {
+        for (int j = 0; j < m; j++) {
+            avail[j] -= change[j];
+            if (avail[j] < 0) {
+                avail[j] = 0;
+            }
+        }
+        cout << "\nAvailable decreased. Rechecking safety...\n";
+    } else {
+        cout << "Invalid choice.\n";
+        return 0;
+    }
+
+    if (isSafe(alloc, maxm, avail, n, m)) {
+        cout << "System remains in a SAFE state.\n";
+    } else {
+        cout << "System is now UNSAFE (possible deadlock).\n";
     }
 
     return 0;
 }
 
-//parity
-
+//BANKERS B
 
 #include <stdio.h>
-#include <string.h>
 
 int main()
 {
-    char data[100];
-    int ones = 0, i, parity;
+    int n, m;
 
-    printf("Enter binary data: ");
-    scanf("%s", data);
+    int allocation[10][10], maximum[10][10];
+    int need[10][10], available[10], work[10];
+    int finished[10] = {0};
 
-    for(i = 0; i < strlen(data); i++)
-    {
-        if(data[i] == '1')
-            ones++;
+    int safeSequence[10], count = 0;
+
+    printf("Enter processes and resource types: ");
+    scanf("%d%d", &n, &m);
+
+    printf("Enter Allocation Matrix:\n");
+
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++)
+            scanf("%d", &allocation[i][j]);
+
+    printf("Enter Maximum Matrix:\n");
+
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++) {
+            scanf("%d", &maximum[i][j]);
+            need[i][j] = maximum[i][j] - allocation[i][j];
+        }
+
+    printf("Enter Available Resources:\n");
+
+    for (int j = 0; j < m; j++) {
+        scanf("%d", &available[j]);
+        work[j] = available[j];
     }
 
-    printf("\nChoose Parity Type:\n");
-    printf("1. Even Parity\n");
-    printf("2. Odd Parity\n");
-    printf("Enter choice: ");
-    scanf("%d", &parity);
+    while (count < n) {
+        int found = 0;
 
-    if(parity == 1)
-    {
-        if(ones % 2 == 0)
-            printf("\nParity bit = 0");
-        else
-            printf("\nParity bit = 1");
+        for (int i = 0; i < n; i++) {
+            if (finished[i])
+                continue;
 
-        printf("\nEven parity condition satisfied.");
+            int canFinish = 1;
+
+            for (int j = 0; j < m; j++)
+                if (need[i][j] > work[j])
+                    canFinish = 0;
+
+            if (canFinish) {
+                for (int j = 0; j < m; j++)
+                    work[j] += allocation[i][j];
+
+                safeSequence[count++] = i;
+                finished[i] = 1;
+                found = 1;
+            }
+        }
+
+        if (!found)
+            break;
     }
-    else if(parity == 2)
-    {
-        if(ones % 2 == 0)
-            printf("\nParity bit = 1");
-        else
-            printf("\nParity bit = 0");
 
-        printf("\nOdd parity condition satisfied.");
-    }
-    else
-    {
-        printf("\nInvalid choice.");
+    if (count == n) {
+        printf("Safe state.\n");
+        printf("Safe sequence: ");
+
+        for (int i = 0; i < n; i++)
+            printf("P%d ", safeSequence[i]);
+
+        printf("\n");
+    } else {
+        printf("Unsafe state. No safe sequence exists.\n");
     }
 
     return 0;
 }
 
-//
-crc
 
 
-#include <stdio.h>
-#include <string.h>
 
-void xorOperation(char *a, char *b, int pos, int n)
-{
-    int i;
 
-    for(i = 0; i < n; i++)
-    {
-        a[pos + i] = (a[pos + i] == b[i]) ? '0' : '1';
-    }
-}
 
-int main()
-{
-    char data[100], generator[100], temp[200];
-    int dataLen, genLen, i;
+nano banker_safety.c
 
-    printf("Enter data bits: ");
-    scanf("%s", data);
+----------code-----------
 
-    printf("Enter generator: ");
-    scanf("%s", generator);
+gcc banker_safety.c -o banker_safety
+./banker_safety
 
-    dataLen = strlen(data);
-    genLen = strlen(generator);
 
-    strcpy(temp, data);
 
-    for(i = 0; i < genLen - 1; i++)
-        strcat(temp, "0");
-
-    printf("\nData after appending zeros: %s\n", temp);
-
-    for(i = 0; i <= strlen(temp) - genLen; i++)
-    {
-        if(temp[i] == '1')
-            xorOperation(temp, generator, i, genLen);
-    }
-
-    printf("CRC Remainder: ");
-
-    for(i = dataLen; i < strlen(temp); i++)
-        printf("%c", temp[i]);
-
-    printf("\n");
-
-    printf("Transmitted Codeword: %s", data);
-
-    for(i = dataLen; i < strlen(temp); i++)
-        printf("%c", temp[i]);
-
-    printf("\n");
-
-    return 0;
-}
+Explanation:
+- Calculate the Need Matrix.
+- Compare Need with Available Work.
+- If a process can finish, release its allocated resources.
+- Repeat until all processes finish or no further process can proceed.
+- If all finish, the system is safe
